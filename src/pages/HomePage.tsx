@@ -481,9 +481,11 @@ export function HomePage() {
             View All <ChevronRight className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
           </button>
         </div>
-        <div className="mt-3 grid grid-cols-2 gap-2.5 sm:mt-5 sm:gap-4 lg:grid-cols-4">
+        <div className="no-scrollbar -mx-3.5 mt-3 flex snap-x snap-mandatory gap-2.5 overflow-x-auto px-3.5 pb-1.5 sm:mx-0 sm:mt-5 sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4">
           {popularItems.map((p) => (
-            <ProductCard key={p.id} product={p} />
+            <div key={p.id} className="flex w-[45%] min-w-[162px] max-w-[200px] shrink-0 snap-start sm:w-auto sm:min-w-0 sm:max-w-none">
+              <ProductCard product={p} />
+            </div>
           ))}
         </div>
       </section>
@@ -505,9 +507,11 @@ export function HomePage() {
             View All <ChevronRight className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
           </button>
         </div>
-        <div className="mt-3 grid grid-cols-2 gap-2.5 sm:mt-5 sm:gap-4 lg:grid-cols-4">
+        <div className="no-scrollbar -mx-3.5 mt-3 flex snap-x snap-mandatory gap-2.5 overflow-x-auto px-3.5 pb-1.5 sm:mx-0 sm:mt-5 sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4">
           {newArrivals.map((p) => (
-            <ProductCard key={p.id} product={p} />
+            <div key={p.id} className="flex w-[45%] min-w-[162px] max-w-[200px] shrink-0 snap-start sm:w-auto sm:min-w-0 sm:max-w-none">
+              <ProductCard product={p} />
+            </div>
           ))}
         </div>
       </section>
@@ -529,9 +533,11 @@ export function HomePage() {
             View All <ChevronRight className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
           </button>
         </div>
-        <div className="mt-3 grid grid-cols-2 gap-2.5 sm:mt-5 sm:gap-4 lg:grid-cols-4">
+        <div className="no-scrollbar -mx-3.5 mt-3 flex snap-x snap-mandatory gap-2.5 overflow-x-auto px-3.5 pb-1.5 sm:mx-0 sm:mt-5 sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4">
           {specialOffers.map((p) => (
-            <ProductCard key={p.id} product={p} />
+            <div key={p.id} className="flex w-[45%] min-w-[162px] max-w-[200px] shrink-0 snap-start sm:w-auto sm:min-w-0 sm:max-w-none">
+              <ProductCard product={p} />
+            </div>
           ))}
         </div>
       </section>
@@ -553,9 +559,11 @@ export function HomePage() {
             View All <ChevronRight className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
           </button>
         </div>
-        <div className="mt-3 grid grid-cols-2 gap-2.5 sm:mt-5 sm:gap-4 lg:grid-cols-4">
+        <div className="no-scrollbar -mx-3.5 mt-3 flex snap-x snap-mandatory gap-2.5 overflow-x-auto px-3.5 pb-1.5 sm:mx-0 sm:mt-5 sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4">
           {recommendedItems.map((p) => (
-            <ProductCard key={p.id} product={p} />
+            <div key={p.id} className="flex w-[45%] min-w-[162px] max-w-[200px] shrink-0 snap-start sm:w-auto sm:min-w-0 sm:max-w-none">
+              <ProductCard product={p} />
+            </div>
           ))}
         </div>
       </section>

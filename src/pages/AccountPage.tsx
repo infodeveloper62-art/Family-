@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { LogOut, MapPin, Package, Plus, Trash2, User } from 'lucide-react';
+import { Eye, EyeOff, LogOut, MapPin, Package, Plus, Trash2, User } from 'lucide-react';
 import { PAKISTAN_CITIES } from '../data/catalog';
 import { useStore } from '../context/StoreContext';
 import { formatPKR } from '../utils/commerce';
@@ -21,11 +21,13 @@ export function AccountPage() {
   const [authError, setAuthError] = useState('');
   const [loginEmail, setLoginEmail] = useState('');
   const [loginPass, setLoginPass] = useState('');
+  const [showLoginPass, setShowLoginPass] = useState(false);
 
   const [regName, setRegName] = useState('');
   const [regEmail, setRegEmail] = useState('');
   const [regPhone, setRegPhone] = useState('');
   const [regPass, setRegPass] = useState('');
+  const [showRegPass, setShowRegPass] = useState(false);
 
   const [editName, setEditName] = useState(user?.fullName || '');
   const [editPhone, setEditPhone] = useState(user?.phone || '');
@@ -158,14 +160,25 @@ export function AccountPage() {
                 <label htmlFor="acc-login-pass" className="block text-xs font-semibold text-ink">
                   Password
                 </label>
-                <input
-                  id="acc-login-pass"
-                  type="password"
-                  value={loginPass}
-                  onChange={(e) => setLoginPass(e.target.value)}
-                  placeholder="Enter your password"
-                  className="mt-1.5 h-11 w-full rounded-xl border border-mint-200 px-4 text-sm focus:border-mint-500 focus:outline-none"
-                />
+                <div className="relative mt-1.5">
+                  <input
+                    id="acc-login-pass"
+                    type={showLoginPass ? 'text' : 'password'}
+                    value={loginPass}
+                    onChange={(e) => setLoginPass(e.target.value)}
+                    placeholder="Enter your password"
+                    className="h-11 w-full rounded-xl border border-mint-200 pl-4 pr-11 text-sm focus:border-mint-500 focus:outline-none"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowLoginPass((v) => !v)}
+                    aria-label={showLoginPass ? 'Hide password' : 'Show password'}
+                    aria-pressed={showLoginPass}
+                    className="absolute right-1.5 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-lg text-ink-muted transition-colors hover:bg-mint-50 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mint-500"
+                  >
+                    {showLoginPass ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                  </button>
+                </div>
               </div>
               <button
                 type="submit"
@@ -219,14 +232,25 @@ export function AccountPage() {
                 <label htmlFor="acc-reg-pass" className="block text-xs font-semibold text-ink">
                   Password (min. 6 characters)
                 </label>
-                <input
-                  id="acc-reg-pass"
-                  type="password"
-                  value={regPass}
-                  onChange={(e) => setRegPass(e.target.value)}
-                  placeholder="Create a password"
-                  className="mt-1.5 h-11 w-full rounded-xl border border-mint-200 px-4 text-sm focus:border-mint-500 focus:outline-none"
-                />
+                <div className="relative mt-1.5">
+                  <input
+                    id="acc-reg-pass"
+                    type={showRegPass ? 'text' : 'password'}
+                    value={regPass}
+                    onChange={(e) => setRegPass(e.target.value)}
+                    placeholder="Create a password"
+                    className="h-11 w-full rounded-xl border border-mint-200 pl-4 pr-11 text-sm focus:border-mint-500 focus:outline-none"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowRegPass((v) => !v)}
+                    aria-label={showRegPass ? 'Hide password' : 'Show password'}
+                    aria-pressed={showRegPass}
+                    className="absolute right-1.5 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-lg text-ink-muted transition-colors hover:bg-mint-50 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mint-500"
+                  >
+                    {showRegPass ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                  </button>
+                </div>
               </div>
               <button
                 type="submit"

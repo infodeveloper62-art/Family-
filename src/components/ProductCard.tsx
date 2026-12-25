@@ -126,7 +126,7 @@ export function ProductCard({ product, variant = 'grid' }: ProductCardProps) {
   }
 
   return (
-    <article className="fm-card fm-card-hover group flex h-full flex-col p-2 sm:p-3">
+    <article className="fm-card fm-card-hover group flex h-full w-full flex-col p-2 sm:p-3">
       <div className="relative overflow-hidden rounded-xl bg-mint-50 sm:rounded-2xl">
         <button
           type="button"
